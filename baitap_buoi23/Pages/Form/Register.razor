@@ -1,0 +1,99 @@
+@page "/"
+<style>
+    .validation {
+        font-size: 13px;
+        color: red;
+    }
+</style>
+
+<PageTitle>Course Registration</PageTitle>
+
+<div class="container d-flex justify-content-center align-items-center" style="margin-top: 20px">
+    <div class="card shadow-lg rounded-3 p-3" style="width: 50%">
+        <EditForm Model="@customer" style="margin: 25px 30px;">
+            <DataAnnotationsValidator />
+            <h3 class="text-center">Course Registration Form</h3>
+
+            <div class="mb-3">
+                <label for="fullname" class="form-label">Full Name *</label>
+                <input type="text" class="form-control" id="fullname" @bind="@customer.FullName"
+                    placeholder="Enter your full name" />
+                <ValidationMessage class="validation" For="@(() => customer.FullName)" />
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email *</label>
+                <input type="text" class="form-control" id="email" @bind="@customer.Email"
+                    placeholder="Enter your email" />
+                <ValidationMessage class="validation" For="@(() => customer.Email)" />
+
+            </div>
+
+            <div class="mb-3">
+                <label for="phone" class="form-label">Phone Number *</label>
+                <input type="tel" class="form-control" id="phone" @bind="@customer.PhoneNumber"
+                    placeholder="Enter your phone number" />
+                <ValidationMessage class="validation" For="@(() => customer.PhoneNumber)" />
+
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Select Course *</label>
+                <select class="form-control" @bind="@customer.Course">
+                    <option value="">-- Select --</option>
+                    <option value="Việt Nam">Việt Nam</option>
+                    <option value="Nhật Bản">Nhật Bản</option>
+                    <option value="Campuchia">Campuchia</option>
+                </select>
+                <ValidationMessage class="validation" For="@(() => customer.Course)" />
+            </div>
+
+            <div class="mb-3">
+                <label for="studymode" class="form-label">Study Mode *</label> <br>
+                <div class="form-check form-check-inline">
+                    <input id="online" type="radio" class="form-check-input" name="studymode" @bind="@customer.StudyMode"/>
+                    <label for="online" class="form-check-label">Online</label>
+                </div>
+
+                <div class="form-check form-check-inline">
+                    <input id="offline" type="radio" class="form-check-input" name="studymode" @bind="@customer.StudyMode"/>
+                    <label for="offline" class="form-check-label">Offline</label>
+                </div>
+                <ValidationMessage class="validation" For="@(() => customer.StudyMode)" />
+            </div>
+
+            <div class="mb-3">
+                <label for="date" class="form-label">Preferred Start Date *</label>
+                <input type="date" class="form-control" id="date" @bind="@customer.StartDate" placeholder="Select Date"/>
+                <ValidationMessage class="validation" For="@(() => customer.StartDate)" />
+            </div>
+
+            <div class="mb-3">
+                <label for="message" class="form-label">Comments or Notes *</label>
+                <textarea type="text" class="form-control" id="address" @bind="@customer.Message"
+                    placeholder="Enter any additional information" style="height: 100px;" />
+                <ValidationMessage class="validation" For="@(() => customer.Message)" />
+
+            </div>
+
+            <div class="mb-3 mt-3">
+                <div class="form-check">
+                    <input id="accept" type="checkbox" @bind="@customer.Accept" class="form-check-input" value="null" />
+                    <label for="accept" class="form-check-label">I agree to the terms and conditions *
+                        <ValidationMessage class="validation d-inline ms-2" For="@(() => customer.Accept)" />
+                    </label>
+                </div>
+            </div>
+
+            <div class="mb-3 text-center">
+                <button class="btn btn-primary w-100" type="submit">Submit</button>
+            </div>
+
+        </EditForm>
+    </div>
+
+</div>
+
+@code {
+    private CourseRegistrationViewModel customer = new CourseRegistrationViewModel();
+}
